@@ -1,8 +1,8 @@
 # Ahmed Khamis TTS (Egyptian Arabic text to speech)
 
 Static web site plus a small backend that runs the VoiceTut-TTS model on Modal (CPU, 8 steps, free credits).
-Live site: https://ahmedkhamis70.github.io/egyptian-tts-ahmed/
-Repository: https://github.com/Ahmedkhamis70/egyptian-tts-ahmed
+Live site: https://ahmed-khamis-qureo.github.io/egyptian-tts-ahmed/
+Repository: https://github.com/ahmed-khamis-qureo/egyptian-tts-ahmed
 Project by Ahmed Khamis. Built on VoiceTut-TTS by Mohammed Aly (Apache-2.0), see `credits.html`, `LICENSE`, `NOTICE`.
 
 ## Structure
