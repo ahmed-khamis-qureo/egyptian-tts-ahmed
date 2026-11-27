@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmed Khamis TTS · مصري</title>
+<style>
+:root{--bg:#eef2fb;--bg2:#f8faff;--card:#fff;--line:#e3e8f3;--ac:#2f62e8;--acd:#2650c2;--tx:#10172a;--mut:#6b7590;--soft:#f1f4fb;--shadow:0 6px 24px rgba(30,50,110,.08)}
+body.dark{--bg:#0d1220;--bg2:#101730;--card:#151c33;--line:#242d4a;--ac:#5b8cff;--acd:#7ba0ff;--tx:#eaf0ff;--mut:#8f9bc0;--soft:#1b2440;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,var(--bg2),var(--bg));min-height:100vh;color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;padding-bottom:64px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:var(--card);border-bottom:1px solid var(--line);gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;direction:ltr}.brand b{color:var(--ac)}
+.brand small{display:block;font-size:11px;font-weight:400;color:var(--mut);direction:rtl}
+.badge{background:var(--soft);color:var(--ac);font-size:12px;border-radius:12px;padding:3px 9px}
+.hdr-r{display:flex;gap:8px;align-items:center}
+.ic{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;width:40px;height:40px;cursor:pointer;font-size:16px}
+.pill{border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:13px;color:var(--mut);direction:ltr}
+.pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-left:6px}
+h1{text-align:center;font-size:clamp(24px,4vw,36px);margin:28px 12px 22px}h1 span{color:var(--ac)}
+.layout{max-width:1220px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);border-radius:11px;padding:10px 8px;font-size:15px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--card);color:var(--tx);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+input[type=search],input[type=text]{width:100%;background:var(--soft);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:330px;overflow:auto;margin-top:10px;padding:2px}
+.v{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;background:var(--card)}
+.v.sel{border-color:var(--ac);box-shadow:0 0 0 2px rgba(47,98,232,.15)}
+.av{width:36px;height:36px;border-radius:10px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.av.f{background:#d6409f}
+.v .nm{flex:1;min-width:0}.v b{display:block;font-size:14px}.v small{color:var(--mut);font-size:11px;direction:ltr;display:block;text-align:right}
+.pl{width:28px;height:28px;border:0;background:transparent;color:var(--tx);cursor:pointer;font-size:12px;flex:none}
+.cur{display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--soft);border-radius:14px;padding:10px}
+.cur .tagg{margin-inline-start:auto;font-size:12px;background:var(--card);border-radius:10px;padding:3px 9px;color:var(--mut)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tb{display:flex;gap:6px;flex-wrap:wrap}
+.lnk{border:0;background:transparent;color:var(--mut);cursor:pointer;font-family:inherit;font-size:14px;padding:6px 8px}
+.lang{display:flex;background:var(--soft);border-radius:12px;padding:3px}.lang button{border:0;background:transparent;color:var(--mut);padding:7px 14px;border-radius:10px;cursor:pointer;font-family:inherit}.lang button.on{background:var(--card);color:var(--tx);font-weight:700}
+.tash{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:8px;margin:10px 0}
+.tash button{min-width:34px;height:34px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;cursor:pointer;font-size:20px;font-family:inherit}
+.tash .wide{font-size:13px;padding:0 10px}
+textarea{width:100%;min-height:150px;border:0;outline:0;background:transparent;color:var(--tx);font-size:22px;line-height:2;font-family:inherit;resize:vertical;direction:rtl}
+.foot{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;border-top:1px solid var(--line);padding-top:8px;direction:ltr}
+.gen{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:15px 30px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(47,98,232,.3)}
+.btn:disabled{opacity:.55;cursor:wait}
+.panelh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+.status{font-size:12px;background:var(--soft);color:var(--mut);border-radius:12px;padding:4px 10px;font-weight:400}
+.wavebox{background:var(--soft);border-radius:14px;min-height:110px;display:flex;align-items:center;justify-content:center;padding:12px;color:var(--mut)}
+.wavebox audio{width:100%}
+.dl{display:inline-block;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 16px;color:var(--tx);text-decoration:none;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.metrics div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.metrics small{display:block;color:var(--mut);font-size:12px}.metrics b{font-size:18px;direction:ltr;display:block}
+.msg{color:#e0452f;margin-top:10px;font-size:14px}
+.set .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}.set .row b{background:var(--soft);border-radius:8px;padding:2px 8px;font-size:12px;color:var(--ac);direction:ltr}
+input[type=range]{width:100%;accent-color:var(--ac);margin-top:6px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--mut);margin-top:12px;font-size:14px}
+.drop input{max-width:100%;margin:6px 0}
+.sm{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 16px;cursor:pointer;font-family:inherit}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+.credit{position:fixed;bottom:0;left:0;width:100%;background:var(--card);border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--mut);font-size:13px}
+a{color:var(--ac)}
+@media(max-width:860px){
+ header{padding:12px 14px}.pill{display:none}
+ .layout{grid-template-columns:1fr;padding:0 12px}
+ .stack.left{order:2}.stack.right{order:1}
+ .grid{max-height:300px}
+ .metrics{grid-template-columns:1fr 1fr}
+ textarea{font-size:19px}
+ .btn{width:100%}
+ .credit{font-size:11px;padding:8px 6px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="hdr-r"><button class="ic" id="theme" title="الوضع">◐</button><a class="ic" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="credits.html" title="الاعتمادات">ⓘ</a><span class="pill">Egyptian Arabic <i></i></span></div>
+<div class="brand"><div>Ahmed <b>Khamis TTS</b><small>تطوير المشروع: أحمد خميس</small></div><span class="badge">مصري</span></div>
+</header>
+<h1>اكتب بالمصري، <span>واسمعه بصوت طبيعي</span></h1>
+<div class="layout">
+
+<div class="stack left">
+<div class="card">
+<div class="seg" id="mode"><button data-m="speaker" class="on">أصوات جاهزة</button><button data-m="clone">استنسخ صوت</button></div>
+
+<div id="m_speaker">
+<input type="search" id="q" placeholder="دوّر باسم الصوت أو طابعه...">
+<div class="seg" id="flt" style="margin-top:10px"><button data-g="all" class="on">الكل (19)</button><button data-g="male">رجالي</button><button data-g="female">حريمي</button></div>
+<div class="grid" id="grid"></div>
+<div class="cur" id="cur"></div>
+</div>
+
+<div id="m_clone" style="display:none">
+<div class="drop">ارفع ملف صوتي (5 إلى 15 ثانية)<br><input type="file" id="file" accept="audio/*"><br>أو<br><button class="sm" id="rec" type="button">سجّل بصوتك</button> <span id="recs" class="note"></span>
+<audio id="refplay" controls style="width:100%;margin-top:10px;display:none"></audio></div>
+<input type="text" id="reftext" placeholder="النص اللي اتقال في الصوت (اختياري، بيزوّد الدقة)">
+<div class="note">استخدم صوتك أو صوت حد موافق. ممنوع استنساخ صوت حد من غير إذنه.</div>
+</div>
+</div>
+
+<div class="card set">
+<div class="panelh"><span>الإعدادات</span><button class="lnk" id="reset">الافتراضي ↺</button></div>
+<div style="color:var(--mut);font-size:13px">الجودة</div>
+<div class="seg" id="qual" style="margin-top:6px"><button data-s="16" data-g="2.0">سريع</button><button data-s="32" data-g="2.0" class="on">متوازن</button><button data-s="52" data-g="2.8">أعلى جودة</button></div>
+<div class="row"><span>خطوات التوليد</span><b id="ns_v">32</b></div><input type="range" id="ns" min="8" max="64" step="1" value="32">
+<div class="row"><span>قوة الالتزام بالنص</span><b id="gd_v">2.0</b></div><input type="range" id="gd" min="0.5" max="4" step="0.1" value="2.0">
+<div class="row"><span>السرعة</span><b id="sp_v">1.00x</b></div><input type="range" id="sp" min="0.5" max="1.5" step="0.05" value="1.0">
+<div class="row"><span>تطبيع النص (أرقام ومواعيد)</span><input type="checkbox" id="nm"></div>
+</div>
+</div>
+
+<div class="stack right">
+<div class="card">
+<div class="top">
+<div class="lang" id="lang"><button data-l="arz" class="on">مصري</button><button data-l="en">English</button></div>
+<div class="tb"><button class="lnk" id="rnd">جملة عشوائية</button><button class="lnk" id="clr">مسح</button></div>
+</div>
+<div class="tash" id="tash"><span style="color:var(--mut);font-size:13px">شكل</span></div>
+<textarea id="text" maxlength="3000">اتفقنا نعمل ال meeting بكرة الصبح، فياريت كل واحد يجهز ال presentation بتاعته.</textarea>
+<div class="foot"><span><span id="cnt">0</span> / 3,000</span><span>Ctrl + Enter</span></div>
+</div>
+
+<div class="card gen"><button class="btn" id="go">ولّد الصوت ✦</button><div style="color:var(--mut);font-size:13px" id="hint">الصوت المختار: <b id="hv"></b></div></div>
+
+<div class="card">
+<div class="panelh"><span>الصوت</span><span class="status" id="st">جاهز</span></div>
+<div class="wavebox" id="out">الصوت هيظهر هنا بعد التوليد</div>
+<div class="metrics">
+<div><small>أول صوت</small><b id="m1">-</b></div>
+<div><small>الوقت الكلي</small><b id="m2">-</b></div>
+<div><small>مدة الصوت</small><b id="m3">-</b></div>
+<div><small>RTF</small><b id="m4">-</b></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="credit">تطوير المشروع: أحمد خميس · مبني على <a href="https://github.com/MohammedAly22/VoiceTuT-TTS" target="_blank" rel="noopener">VoiceTut-TTS</a> (<a href="LICENSE">Apache-2.0</a>) · <a href="credits.html">الاعتمادات والترخيص</a></div>
+
+<script src="speakers.js"></script>
+<script>
+const B="https://mohammedaly22-voicetut-tts.hf.space";
+const $=id=>document.getElementById(id);
+let sel="spk_01_male",gf="all",mode="speaker",lang="arz",q="";
+const audio=new Audio();
+$("theme").onclick=()=>{document.body.classList.toggle("dark");$("theme").textContent=document.body.classList.contains("dark")?"○":"◐";};
+function curName(){const s=SPEAKERS.find(x=>x.speaker_id===sel);return s?s.arabic_name+" · "+s.speaker_name:"";}
+function renderVoices(){
+ const g=$("grid");g.innerHTML="";
+ const list=SPEAKERS.filter(s=>(gf==="all"||s.gender===gf)&&(!q||(s.speaker_name+s.arabic_name).toLowerCase().includes(q)));
+ list.forEach(s=>{
+  const d=document.createElement("div");d.className="v"+(s.speaker_id===sel?" sel":"");
+  d.innerHTML='<div class="av'+(s.gender==="female"?" f":"")+'">'+(s.gender==="female"?"♀":"♂")+'</div><div class="nm"><b>'+s.arabic_name+'</b><small>'+s.speaker_name+'</small></div><button class="pl" title="سماع عينة">▶</button>';
+  d.querySelector(".pl").onclick=e=>{e.stopPropagation();audio.src=B+"/"+s.audio_url;audio.play();};
+  d.onclick=()=>{sel=s.speaker_id;renderVoices();};
+  g.appendChild(d);
+ });
+ const s=SPEAKERS.find(x=>x.speaker_id===sel);
+ $("cur").innerHTML='<div class="av'+(s.gender==="female"?" f":"")+'">'+(s.gender==="female"?"♀":"♂")+'</div><div><b>'+s.arabic_name+'</b><small style="display:block;color:var(--mut)">'+s.speaker_name+'</small></div><span class="tagg">'+(s.gender==="female"?"حريمي":"رجالي")+'</span>';
+ $("hv").textContent=mode==="speaker"?curName():"صوت مستنسخ";
+}
+$("q").oninput=()=>{q=$("q").value.trim().toLowerCase();renderVoices();};
+$("flt").querySelectorAll("button").forEach(b=>b.onclick=()=>{gf=b.dataset.g;$("flt").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));renderVoices();});
+$("mode").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;$("mode").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("m_speaker").style.display=mode==="speaker"?"":"none";$("m_clone").style.display=mode==="clone"?"":"none";renderVoices();});
+renderVoices();
+$("lang").querySelectorAll("button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;$("lang").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("text").style.direction=lang==="en"?"ltr":"rtl";});
+$("rnd").onclick=()=>{const a=lang==="en"?EX_EN:EX_AR;$("text").value=a[Math.floor(Math.random()*a.length)];cnt();};
+$("clr").onclick=()=>{$("text").value="";cnt();};
+function cnt(){$("cnt").textContent=$("text").value.length.toLocaleString("en");}
+$("text").oninput=cnt;cnt();
+$("text").addEventListener("keydown",e=>{if(e.ctrlKey&&e.key==="Enter")$("go").click();});
+const marks=["\u064E","\u064F","\u0650","\u0651","\u0652","\u064B","\u064C","\u064D"];
+marks.forEach(m=>{const b=document.createElement("button");b.textContent="ـ"+m;b.onclick=()=>{const t=$("text"),s=t.selectionStart;t.setRangeText(m,s,t.selectionEnd,"end");t.focus();cnt();};$("tash").appendChild(b);});
+const cl=document.createElement("button");cl.className="wide";cl.textContent="امسح التشكيل";cl.onclick=()=>{$("text").value=$("text").value.replace(/[\u064B-\u0652\u0670]/g,"");cnt();};$("tash").appendChild(cl);
+function bind(id,vid,fmt){$(id).oninput=()=>$(vid).textContent=fmt($(id).value);}
+bind("ns","ns_v",v=>v);bind("gd","gd_v",v=>(+v).toFixed(1));bind("sp","sp_v",v=>(+v).toFixed(2)+"x");
+$("qual").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("qual").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("ns").value=b.dataset.s;$("gd").value=b.dataset.g;$("ns").oninput();$("gd").oninput();});
+$("reset").onclick=()=>{$("qual").querySelector("[data-s='32']").click();$("sp").value=1;$("sp").oninput();$("nm").checked=false;};
+function errText(m){
+ if(/quota|429/i.test(m||""))return "خلصت حصة الـ GPU المجانية (الاستخدام من موقع تاني بيتحسب كزائر). جرّب بعد شوية.";
+ return m||"حصل خطأ غير متوقع";
+}
+async function call(data){
+ const r=await fetch(B+"/gradio_api/call/synthesize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data})});
+ if(r.status===429)throw new Error("quota 429");
+ const j=await r.json();
+ if(!j.event_id)throw new Error(JSON.stringify(j).slice(0,200));
+ const s=await fetch(B+"/gradio_api/call/synthesize/"+j.event_id);
+ const t=await s.text();
+ const m=t.match(/event: (\w+)\s*\ndata: ([^\n]*)/);
+ if(!m)throw new Error("رد غير متوقع");
+ if(m[1]!=="complete"){let e=m[2];try{e=JSON.parse(e)}catch(_){}throw new Error(typeof e==="string"?e:JSON.stringify(e));}
+ return JSON.parse(m[2]);
+}
+function toWav(buf){
+ const len=buf.length,sr=buf.sampleRate,ch=buf.numberOfChannels;const pcm=new Int16Array(len);
+ for(let i=0;i<len;i++){let v=0;for(let c=0;c<ch;c++)v+=buf.getChannelData(c)[i];v/=ch;pcm[i]=Math.max(-1,Math.min(1,v))*32767;}
+ const o=new DataView(new ArrayBuffer(44+len*2));const w=(p,s)=>{for(let i=0;i<s.length;i++)o.setUint8(p+i,s.charCodeAt(i));};
+ w(0,"RIFF");o.setUint32(4,36+len*2,true);w(8,"WAVEfmt ");o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,sr,true);o.setUint32(28,sr*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);w(36,"data");o.setUint32(40,len*2,true);
+ new Int16Array(o.buffer,44).set(pcm);return new Blob([o],{type:"audio/wav"});
+}
+async function toWavBlob(b){const ac=new (window.AudioContext||window.webkitAudioContext)();return toWav(await ac.decodeAudioData(await b.arrayBuffer()));}
+let refBlob=null,mr=null,chunks=[];
+function setRef(b){refBlob=b;const p=$("refplay");p.src=URL.createObjectURL(b);p.style.display="block";}
+$("file").onchange=()=>{const f=$("file").files[0];if(f)setRef(f);};
+$("rec").onclick=async()=>{
+ if(mr&&mr.state==="recording"){mr.stop();return;}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(st);
+ mr.ondataavailable=e=>chunks.push(e.data);
+ mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());$("rec").textContent="سجّل بصوتك";$("recs").textContent="تم التسجيل";setRef(new Blob(chunks,{type:mr.mimeType}));};
+ mr.start();$("rec").textContent="■ إيقاف";$("recs").textContent="بيسجّل...";}catch(e){$("recs").textContent="مفيش إذن للميكروفون";}
+};
+$("go").onclick=async()=>{
+ const txt=$("text").value.trim();if(!txt)return;
+ const out=$("out");
+ if(mode==="clone"&&!refBlob){out.innerHTML='<span class="msg">ارفع أو سجّل صوت الأول.</span>';return;}
+ $("go").disabled=true;$("st").textContent="بيتولّد...";out.textContent="بيتولّد...";const t0=performance.now();
+ try{
+  const common=[+$("ns").value,+$("gd").value,+$("sp").value,$("nm").checked];
+  let data;
+  if(mode==="speaker")data=[txt,lang,"speaker",sel,null,"",...common];
+  else{
+   const wav=await toWavBlob(refBlob);const fd=new FormData();fd.append("files",wav,"reference.wav");
+   const ur=await fetch(B+"/gradio_api/upload",{method:"POST",body:fd});
+   if(!ur.ok)throw new Error("فشل رفع الصوت ("+ur.status+")");
+   const paths=await ur.json();
+   data=[txt,lang,"clone","",{path:paths[0],orig_name:"reference.wav",meta:{_type:"gradio.FileData"}},$("reftext").value.trim(),...common];
+  }
+  const res=await call(data);
+  const f=res[0],mt=res[1]||{};const url=f.url||(B+"/gradio_api/file="+f.path);
+  out.innerHTML='<div style="width:100%"><audio controls autoplay src="'+url+'"></audio><a class="dl" href="'+url+'" download="tts.wav" target="_blank">تنزيل</a></div>';
+  $("m1").textContent=(mt.ttfa??"-")+" s";$("m2").textContent=((performance.now()-t0)/1000).toFixed(1)+" s";$("m3").textContent=(mt.audio??"-")+" s";$("m4").textContent=mt.rtf??"-";
+  $("st").textContent="تم";
+ }catch(e){out.innerHTML='<span class="msg">'+errText(e.message)+'</span>';$("st").textContent="خطأ";}
+ $("go").disabled=false;
+};
+</script>
+</body>
+</html>
