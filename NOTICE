@@ -1,9 +1,8 @@
-Ahmed Khamis TTS front-end
-Static web front-end by Ahmed Khamis.
+Ahmed Khamis TTS
+Front-end and Modal backend wiring by Ahmed Khamis.
 
-This site is a client for VoiceTut-TTS by Mohammed Aly,
-licensed under the Apache License, Version 2.0.
+This project runs VoiceTut-TTS by Mohammed Aly, licensed under the Apache License, Version 2.0.
 Original project: https://github.com/MohammedAly22/VoiceTuT-TTS
-Original Space:   https://huggingface.co/spaces/mohammedaly22/VoiceTut-TTS
-The model and stock voices are not part of this repository and remain
-the property of their original authors.
+Model weights: https://huggingface.co/mohammedaly22/VoiceTut-TTS (not included in this repository).
+The folder inference/ holds an unmodified copy of the voicetut_tts package (v0.1.1) with its original LICENSE.
+The stock voices and the model remain the property of their original authors.
