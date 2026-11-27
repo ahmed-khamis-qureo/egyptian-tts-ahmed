@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استنساخ صوت · Ahmed Khamis TTS</title>
+<style>
+:root{--bg:#0e1a19;--card:#152422;--line:#24403c;--ac:#3de0b8;--tx:#eaf5f2;--mut:#7fa39c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;padding-bottom:64px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
+.logo{font-weight:700;font-size:22px;direction:ltr}.logo span{color:var(--ac)}.logo small{display:block;font-size:12px;color:var(--mut);font-weight:400;direction:rtl}
+nav{display:flex;gap:8px}
+nav a{background:var(--card);color:var(--mut);border-radius:24px;padding:12px 22px;font-size:15px;text-decoration:none}
+nav a.on{background:var(--ac);color:#06201a;font-weight:700}
+h1{text-align:center;font-size:clamp(24px,4vw,34px);margin:28px 12px 22px}h1 span{color:var(--ac)}
+.wrap{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:20px;max-width:1180px;margin:0 auto;padding:0 20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+textarea,input[type=text]{width:100%;background:#0b1514;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:18px;font-family:inherit;direction:rtl}
+textarea{min-height:190px;resize:vertical}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:26px 14px;text-align:center;color:var(--mut)}
+.drop input{max-width:100%;margin:8px 0}
+.sm{background:#1d3a35;color:var(--ac);border:0;border-radius:12px;padding:10px 18px;cursor:pointer;font-family:inherit;font-size:15px}
+label{display:block;color:var(--mut);margin:16px 0 6px;font-size:14px}
+.btn{background:var(--ac);color:#06201a;border:0;border-radius:12px;padding:15px 28px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:12px}
+.btn:disabled{opacity:.5;cursor:wait}
+.note{color:var(--mut);font-size:13px;margin-top:10px}
+.row{display:flex;justify-content:space-between;color:var(--mut);margin-top:14px;font-size:14px}.row b{color:var(--tx);direction:ltr}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.out{margin-top:16px}.out audio{width:100%}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;color:var(--mut);font-size:12px;text-align:center}
+.metrics div{background:#0b1514;border-radius:10px;padding:8px}.metrics b{display:block;color:var(--tx);font-size:16px;direction:ltr}
+.dl{display:inline-block;margin-top:10px;color:var(--ac)}
+.msg{margin-top:10px;color:#ff9c8c}
+.credit{position:fixed;bottom:0;left:0;width:100%;background:#0f1b1a;border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--mut);font-size:13px}
+a{color:var(--ac)}
+@media(max-width:860px){header{padding:12px 14px}.wrap{grid-template-columns:1fr;padding:0 12px}.btn{width:100%}.metrics{grid-template-columns:1fr 1fr}.credit{font-size:11px;padding:8px 6px}nav a{padding:10px 16px}}
+</style></head><body>
+<header>
+<div class="logo">Ahmed Khamis <span>· TTS مصري</span><small>تطوير المشروع: أحمد خميس</small></div>
+<nav><a href="./">توليد</a><a href="./#settings">الإعدادات</a><a class="on" href="clone.html">استنساخ صوت</a></nav>
+</header>
+<h1>استنسخ <span>أي صوت</span> بإذنه</h1>
+<div class="wrap">
+<div class="card">
+<div class="drop">اسحب ملف صوتي (5 إلى 15 ثانية) أو سجّل بصوتك<br><input type="file" id="file" accept="audio/*"><br><button class="sm" id="rec" type="button">سجّل بصوتك</button> <span id="recs" class="note"></span>
+<audio id="refplay" controls style="width:100%;margin-top:12px;display:none"></audio></div>
+<label>النص اللي اتقال في الصوت (اختياري)</label>
+<input type="text" id="reftext" placeholder="لو كتبته النتيجة بتبقى أدق...">
+<div class="note">استخدم صوتك أو صوت حد موافق. ممنوع استنساخ صوت حد من غير إذنه.</div>
+<div class="row"><span>خطوات التوليد</span><b id="ns_v">52</b></div><input type="range" id="ns" min="8" max="64" value="52">
+<div class="row"><span>قوة الالتزام بالنص</span><b id="gd_v">2.8</b></div><input type="range" id="gd" min="0.5" max="4" step="0.1" value="2.8">
+<div class="row"><span>السرعة</span><b id="sp_v">1.00x</b></div><input type="range" id="sp" min="0.5" max="1.5" step="0.05" value="1">
+</div>
+<div class="card">
+<textarea id="text" placeholder="النص اللي عايز الصوت المستنسخ يقوله..."></textarea>
+<button class="btn" id="go">ولّد بالصوت المستنسخ ✦</button>
+<div class="out" id="out"></div>
+<div class="metrics"><div>أول صوت<b id="m1">-</b></div><div>الوقت الكلي<b id="m2">-</b></div><div>مدة الصوت<b id="m3">-</b></div><div>RTF<b id="m4">-</b></div></div>
+</div>
+</div>
+<div class="credit">تطوير المشروع: أحمد خميس · مبني على <a href="https://github.com/MohammedAly22/VoiceTuT-TTS" target="_blank" rel="noopener">VoiceTut-TTS</a> (<a href="LICENSE">Apache-2.0</a>) · <a href="credits.html">الاعتمادات والترخيص</a></div>
+<script>
+const B="https://mohammedaly22-voicetut-tts.hf.space";
+const $=id=>document.getElementById(id);
+function bind(id,vid,fmt){$(id).oninput=()=>$(vid).textContent=fmt($(id).value);}
+bind("ns","ns_v",v=>v);bind("gd","gd_v",v=>(+v).toFixed(1));bind("sp","sp_v",v=>(+v).toFixed(2)+"x");
+function errText(m){if(/quota|429/i.test(m||""))return "خلصت حصة الـ GPU المجانية (الاستخدام من موقع تاني بيتحسب كزائر). جرّب بعد شوية.";return m||"حصل خطأ غير متوقع";}
+async function call(data){
+ const r=await fetch(B+"/gradio_api/call/synthesize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data})});
+ if(r.status===429)throw new Error("quota 429");
+ const j=await r.json();if(!j.event_id)throw new Error(JSON.stringify(j).slice(0,200));
+ const t=await (await fetch(B+"/gradio_api/call/synthesize/"+j.event_id)).text();
+ const m=t.match(/event: (\w+)\s*\ndata: ([^\n]*)/);if(!m)throw new Error("رد غير متوقع");
+ if(m[1]!=="complete"){let e=m[2];try{e=JSON.parse(e)}catch(_){}throw new Error(typeof e==="string"?e:JSON.stringify(e));}
+ return JSON.parse(m[2]);
+}
+function toWav(buf){
+ const len=buf.length,sr=buf.sampleRate,ch=buf.numberOfChannels;const pcm=new Int16Array(len);
+ for(let i=0;i<len;i++){let v=0;for(let c=0;c<ch;c++)v+=buf.getChannelData(c)[i];v/=ch;pcm[i]=Math.max(-1,Math.min(1,v))*32767;}
+ const o=new DataView(new ArrayBuffer(44+len*2));const w=(p,s)=>{for(let i=0;i<s.length;i++)o.setUint8(p+i,s.charCodeAt(i));};
+ w(0,"RIFF");o.setUint32(4,36+len*2,true);w(8,"WAVEfmt ");o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,sr,true);o.setUint32(28,sr*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);w(36,"data");o.setUint32(40,len*2,true);
+ new Int16Array(o.buffer,44).set(pcm);return new Blob([o],{type:"audio/wav"});
+}
+async function toWavBlob(b){const ac=new (window.AudioContext||window.webkitAudioContext)();return toWav(await ac.decodeAudioData(await b.arrayBuffer()));}
+let refBlob=null,mr=null,chunks=[];
+function setRef(b){refBlob=b;const p=$("refplay");p.src=URL.createObjectURL(b);p.style.display="block";}
+$("file").onchange=()=>{const f=$("file").files[0];if(f)setRef(f);};
+$("rec").onclick=async()=>{
+ if(mr&&mr.state==="recording"){mr.stop();return;}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(st);
+ mr.ondataavailable=e=>chunks.push(e.data);
+ mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());$("rec").textContent="سجّل بصوتك";$("recs").textContent="تم التسجيل";setRef(new Blob(chunks,{type:mr.mimeType}));};
+ mr.start();$("rec").textContent="■ إيقاف";$("recs").textContent="بيسجّل...";}catch(e){$("recs").textContent="مفيش إذن للميكروفون";}
+};
+$("go").onclick=async()=>{
+ const txt=$("text").value.trim();if(!txt)return;const out=$("out");
+ if(!refBlob){out.innerHTML='<div class="msg">ارفع أو سجّل صوت الأول.</div>';return;}
+ $("go").disabled=true;out.textContent="بيتولّد...";const t0=performance.now();
+ try{
+  const wav=await toWavBlob(refBlob);const fd=new FormData();fd.append("files",wav,"reference.wav");
+  const ur=await fetch(B+"/gradio_api/upload",{method:"POST",body:fd});
+  if(!ur.ok)throw new Error("فشل رفع الصوت ("+ur.status+")");
+  const paths=await ur.json();
+  const res=await call([txt,"arz","clone","",{path:paths[0],orig_name:"reference.wav",meta:{_type:"gradio.FileData"}},$("reftext").value.trim(),+$("ns").value,+$("gd").value,+$("sp").value,false]);
+  const f=res[0],mt=res[1]||{};const url=f.url||(B+"/gradio_api/file="+f.path);
+  out.innerHTML='<audio controls autoplay src="'+url+'"></audio><a class="dl" href="'+url+'" download="tts.wav" target="_blank">تنزيل</a>';
+  $("m1").textContent=(mt.ttfa??"-")+" s";$("m2").textContent=((performance.now()-t0)/1000).toFixed(1)+" s";$("m3").textContent=(mt.audio??"-")+" s";$("m4").textContent=mt.rtf??"-";
+ }catch(e){out.innerHTML='<div class="msg">'+errText(e.message)+'</div>';}
+ $("go").disabled=false;
+};
+</script></body></html>
