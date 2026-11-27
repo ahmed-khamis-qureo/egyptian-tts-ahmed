@@ -175,8 +175,8 @@ function renderVoices(){
  list.forEach(s=>{
   const d=document.createElement("div");d.className="v"+(s.speaker_id===sel?" sel":"");
   d.innerHTML='<div class="av'+(s.gender==="female"?" f":"")+'">'+(s.gender==="female"?"♀":"♂")+'</div><div class="nm"><b>'+s.arabic_name+'</b><small>'+s.speaker_name+'</small></div><button class="pl" title="سماع عينة">▶</button>';
-  d.querySelector(".pl").onclick=e=>{e.stopPropagation();audio.src=s.speaker_id+".mp3";audio.play();};
-  d.onclick=()=>{sel=s.speaker_id;renderVoices();};
+  
+  d.onclick=()=>{sel=s.speaker_id;renderVoices();audio.src=s.speaker_id+".mp3";audio.play();};
   g.appendChild(d);
  });
  const s=SPEAKERS.find(x=>x.speaker_id===sel);
