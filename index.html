@@ -50,7 +50,7 @@ textarea{width:100%;min-height:150px;border:0;outline:0;background:transparent;c
 .status{font-size:12px;background:var(--soft);color:var(--mut);border-radius:12px;padding:4px 10px;font-weight:400}
 .wavebox{background:var(--soft);border-radius:14px;min-height:110px;display:flex;align-items:center;justify-content:center;padding:12px;color:var(--mut)}
 .wavebox audio{width:100%}
-.dl{display:inline-block;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 16px;color:var(--tx);text-decoration:none;font-size:14px}
+.dl{display:inline-block;margin-top:10px;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 18px;color:var(--tx);font-size:14px;cursor:pointer;font-family:inherit}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .metrics div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.metrics small{display:block;color:var(--mut);font-size:12px}.metrics b{font-size:18px;direction:ltr;display:block}
 .msg{color:#e0452f;margin-top:10px;font-size:14px}
@@ -119,7 +119,7 @@ a{color:var(--ac)}
 <div class="tb"><button class="lnk" id="rnd">جملة عشوائية</button><button class="lnk" id="clr">مسح</button></div>
 </div>
 <div class="tash" id="tash"><span style="color:var(--mut);font-size:13px">شكل</span></div>
-<textarea id="text" maxlength="3000">اتفقنا نعمل ال meeting بكرة الصبح، فياريت كل واحد يجهز ال presentation بتاعته.</textarea>
+<textarea id="text" maxlength="3000">اللي بيبدأ النهارده مش زي اللي بيستنى بكرة... يلا بينا نبدأ، وربنا يسهّل!</textarea>
 <div class="foot"><span><span id="cnt">0</span> / 3,000</span><span>Ctrl + Enter</span></div>
 </div>
 
@@ -142,6 +142,10 @@ a{color:var(--ac)}
 
 <script src="speakers.js"></script>
 <script>
+async function dlAudio(url){
+ try{const r=await fetch(url);const b=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tts-ahmed-khamis.wav";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
+ catch(e){window.open(url,"_blank");}
+}
 const B="https://mohammedaly22-voicetut-tts.hf.space";
 const $=id=>document.getElementById(id);
 let sel="spk_01_male",gf="all",mode="speaker",lang="arz",q="";
@@ -154,7 +158,7 @@ function renderVoices(){
  list.forEach(s=>{
   const d=document.createElement("div");d.className="v"+(s.speaker_id===sel?" sel":"");
   d.innerHTML='<div class="av'+(s.gender==="female"?" f":"")+'">'+(s.gender==="female"?"♀":"♂")+'</div><div class="nm"><b>'+s.arabic_name+'</b><small>'+s.speaker_name+'</small></div><button class="pl" title="سماع عينة">▶</button>';
-  d.querySelector(".pl").onclick=e=>{e.stopPropagation();audio.src=B+"/"+s.audio_url;audio.play();};
+  d.querySelector(".pl").onclick=e=>{e.stopPropagation();audio.src=s.speaker_id+".mp3";audio.play();};
   d.onclick=()=>{sel=s.speaker_id;renderVoices();};
   g.appendChild(d);
  });
@@ -231,7 +235,7 @@ $("go").onclick=async()=>{
   }
   const res=await call(data);
   const f=res[0],mt=res[1]||{};const url=f.url||(B+"/gradio_api/file="+f.path);
-  out.innerHTML='<div style="width:100%"><audio controls autoplay src="'+url+'"></audio><a class="dl" href="'+url+'" download="tts.wav" target="_blank">تنزيل</a></div>';
+  out.innerHTML='<div style="width:100%"><audio controls autoplay src="'+url+'"></audio><button class="dl" onclick="dlAudio(\''+url+'\')">تنزيل الصوت</button></div>';
   $("m1").textContent=(mt.ttfa??"-")+" s";$("m2").textContent=((performance.now()-t0)/1000).toFixed(1)+" s";$("m3").textContent=(mt.audio??"-")+" s";$("m4").textContent=mt.rtf??"-";
   $("st").textContent="تم";
  }catch(e){out.innerHTML='<span class="msg">'+errText(e.message)+'</span>';$("st").textContent="خطأ";}
