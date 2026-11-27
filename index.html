@@ -151,7 +151,11 @@ async function gen(path,body,hdr,st){
  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),240000);const t0=performance.now();
  const iv=setInterval(()=>{const s=(performance.now()-t0)/1000;st(s<8?"بيتولّد...":"السيرفر المجاني كان نايم وبيصحى، أول مرة ممكن ياخد لحد دقيقتين، استنى... ("+Math.round(s)+" ث)");},1000);
  try{
-  const r=await fetch(M+path,{method:"POST",body:body,headers:hdr||{},signal:ctl.signal});
+  let r=null;
+  for(let k=0;k<4;k++){
+   try{r=await fetch(M+path,{method:"POST",body:body,headers:hdr||{},signal:ctl.signal});break;}
+   catch(e){if(e.name==="AbortError"||k===3)throw e;await new Promise(function(z){setTimeout(z,4000);});}
+  }
   if(!r.ok){let m="";try{m=(await r.json()).error;}catch(e){}throw new Error(m||"خطأ من السيرفر ("+r.status+")");}
   const gs=+r.headers.get("X-Gen-Seconds"),as=+r.headers.get("X-Audio-Seconds");const blob=await r.blob();
   return {url:URL.createObjectURL(blob),gs:gs,as:as};
@@ -223,7 +227,7 @@ $("go").onclick=async()=>{
   let r;
   if(mode==="speaker"){
    const sp=(window.SPEAKERS.find(x=>x.speaker_id===sel)||{}).speaker_name||"Hassan";
-   r=await gen("/tts",JSON.stringify(Object.assign({text:txt,speaker:sp},common)),{"Content-Type":"application/json"},m=>{$("st").textContent=m;out.textContent=m;});
+   r=await gen("/tts",JSON.stringify(Object.assign({text:txt,speaker:sp},common)),{"Content-Type":"text/plain"},m=>{$("st").textContent=m;out.textContent=m;});
   }else{
    const wav=await toWavBlob(refBlob);const fd=new FormData();fd.append("ref",wav,"reference.wav");fd.append("text",txt);fd.append("ref_text",$("reftext").value.trim());
    fd.append("language",lang);fd.append("speed",common.speed);fd.append("guidance",common.guidance);fd.append("normalize",common.normalize);
