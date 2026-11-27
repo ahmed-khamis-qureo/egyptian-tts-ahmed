@@ -84,7 +84,7 @@ a{color:var(--ac)}
 
 <div class="stack left">
 <div class="card">
-<div class="seg" id="mode"><button data-m="speaker" class="on">أصوات جاهزة</button><a href="clone.html" style="flex:1;text-align:center;color:var(--mut);padding:10px 8px;font-size:15px;text-decoration:none">استنسخ صوت</a></div>
+<div class="seg" id="mode"><button data-m="speaker" class="on">أصوات جاهزة</button><button data-m="clone">استنسخ صوت</button></div>
 
 <div id="m_speaker">
 <input type="search" id="q" placeholder="دوّر باسم الصوت أو طابعه...">
@@ -187,6 +187,7 @@ $("q").oninput=()=>{q=$("q").value.trim().toLowerCase();renderVoices();};
 $("flt").querySelectorAll("button").forEach(b=>b.onclick=()=>{gf=b.dataset.g;$("flt").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));renderVoices();});
 $("mode").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;$("mode").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("m_speaker").style.display=mode==="speaker"?"":"none";$("m_clone").style.display=mode==="clone"?"":"none";renderVoices();});
 renderVoices();
+if(location.hash==="#clone")$("mode").querySelector("[data-m=clone]").click();
 $("lang").querySelectorAll("button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;$("lang").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("text").style.direction=lang==="en"?"ltr":"rtl";});
 $("rnd").onclick=()=>{const a=lang==="en"?EX_EN:EX_AR;$("text").value=a[Math.floor(Math.random()*a.length)];cnt();};
 $("clr").onclick=()=>{$("text").value="";cnt();};

@@ -6,7 +6,7 @@ Project by Ahmed Khamis. Built on VoiceTut-TTS by Mohammed Aly (Apache-2.0), see
 
 ## Structure
 ```
-index.html, clone.html, credits.html, speakers.js   site (GitHub Pages serves the repo root)
+index.html (voices and cloning tabs in one page), credits.html, speakers.js, clone.html (redirect to the clone tab)   site (GitHub Pages serves the repo root)
 spk_XX_*.mp3                                         sample clip for each of the 19 stock voices
 backend/modal_app.py                                 Modal app: loads the model, serves POST /tts, POST /clone, GET /health (CORS open)
 backend/requirements.txt                             what the Modal image installs
@@ -23,7 +23,7 @@ https://huggingface.co/mohammedaly22/VoiceTut-TTS
 1. Create a Modal account (https://modal.com) and install the CLI: `pip install modal`
 2. Log in: `modal token new` (this stores a token on your machine only, never commit it).
 3. Deploy: `modal deploy backend/modal_app.py`. The first build downloads the model into the image.
-4. Modal prints the endpoint URL (`https://<workspace>--voicetut-test-tts-web.us-east.modal.run`). Put it in `index.html` and `clone.html` as `const M="..."`.
+4. Modal prints the endpoint URL (`https://<workspace>--voicetut-test-tts-web.us-east.modal.run`). Put it in `index.html` as `const M="..."`.
 5. Push the site files to the `main` branch; GitHub Pages redeploys in about one minute.
 
 Settings in `modal_app.py`: 8 CPU cores, 16 GB RAM, `num_step=8`, container sleeps after 180 s idle (`scaledown_window`).
