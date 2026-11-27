@@ -1,0 +1,7 @@
+# Installed inside the Modal image by modal_app.py (listed here for reference)
+torch
+torchaudio
+git+https://github.com/k2-fsa/OmniVoice.git
+voicetut-tts==0.1.1
+fastapi[standard]
+soundfile
