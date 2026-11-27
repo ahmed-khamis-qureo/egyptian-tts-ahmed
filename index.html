@@ -109,6 +109,7 @@ a{color:var(--ac)}
 <div class="row"><span>قوة الالتزام بالنص</span><b id="gd_v">2.0</b></div><input type="range" id="gd" min="0.5" max="4" step="0.1" value="2.0">
 <div class="row"><span>السرعة</span><b id="sp_v">1.00x</b></div><input type="range" id="sp" min="0.5" max="1.5" step="0.05" value="1.0">
 <div class="row"><span>تطبيع النص (أرقام ومواعيد)</span><input type="checkbox" id="nm"></div>
+<div class="row"><span>توكن HuggingFace (اختياري)</span></div><input type="password" id="hft" placeholder="hf_... بيتخزن في متصفحك بس" autocomplete="off" style="width:100%;background:var(--soft);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px;margin-top:6px;direction:ltr"><div class="note">لو الحد المجاني خلص: حط توكن حسابك المجاني هنا (Read) وهيستخدم حصتك. مابيتبعتش لأي مكان غير سيرفر HuggingFace.</div>
 </div>
 </div>
 
@@ -182,22 +183,35 @@ const cl=document.createElement("button");cl.className="wide";cl.textContent="ا
 function bind(id,vid,fmt){$(id).oninput=()=>$(vid).textContent=fmt($(id).value);}
 bind("ns","ns_v",v=>v);bind("gd","gd_v",v=>(+v).toFixed(1));bind("sp","sp_v",v=>(+v).toFixed(2)+"x");
 $("qual").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("qual").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("ns").value=b.dataset.s;$("gd").value=b.dataset.g;$("ns").oninput();$("gd").oninput();});
+$("hft").value=localStorage.getItem("hf_token")||"";$("hft").oninput=()=>localStorage.setItem("hf_token",$("hft").value.trim());
 $("reset").onclick=()=>{$("qual").querySelector("[data-s='32']").click();$("sp").value=1;$("sp").oninput();$("nm").checked=false;};
 function errText(m){
- if(/quota|429/i.test(m||""))return "خلصت حصة الـ GPU المجانية (الاستخدام من موقع تاني بيتحسب كزائر). جرّب بعد شوية.";
- return m||"حصل خطأ غير متوقع";
+ m=m||"";
+ if(/quota|runs limit|exceeded|429/i.test(m))return "وصلت للحد المجاني اليومي لخدمة الـ GPU (الزوّار بدون حساب ليهم وقت محدود، وده بيتحسب على شبكتك). جرّب بعد شوية، أو حط توكن HuggingFace بتاعك في الإعدادات علشان تستخدم حصة حسابك.";
+ if(!m||m==="null")return "حصل خطأ من سيرفر التوليد من غير تفاصيل، غالباً الحد المجاني خلص. جرّب بعد شوية.";
+ return m;
+}
+let FN=null;
+function hdrs(extra){const h=Object.assign({},extra||{});const t=(localStorage.getItem("hf_token")||"").trim();if(t)h["Authorization"]="Bearer "+t;return h;}
+async function getFn(){
+ if(FN!==null)return FN;
+ const c=await (await fetch(B+"/config")).json();
+ const d=c.dependencies.find(function(x){return x.api_name==="synthesize";});
+ FN=d?d.id:2;return FN;
 }
 async function call(data){
- const r=await fetch(B+"/gradio_api/call/synthesize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data})});
+ const fn=await getFn();
+ const sh=Math.random().toString(36).slice(2)+Date.now().toString(36);
+ const r=await fetch(B+"/gradio_api/queue/join",{method:"POST",headers:hdrs({"Content-Type":"application/json"}),body:JSON.stringify({data:data,fn_index:fn,session_hash:sh,event_data:null,trigger_id:null})});
  if(r.status===429)throw new Error("quota 429");
- const j=await r.json();
- if(!j.event_id)throw new Error(JSON.stringify(j).slice(0,200));
- const s=await fetch(B+"/gradio_api/call/synthesize/"+j.event_id);
+ if(!r.ok)throw new Error("خطأ من السيرفر ("+r.status+")");
+ const s=await fetch(B+"/gradio_api/queue/data?session_hash="+sh,{headers:hdrs()});
  const t=await s.text();
- const m=t.match(/event: (\w+)\s*\ndata: ([^\n]*)/);
- if(!m)throw new Error("رد غير متوقع");
- if(m[1]!=="complete"){let e=m[2];try{e=JSON.parse(e)}catch(_){}throw new Error(typeof e==="string"?e:JSON.stringify(e));}
- return JSON.parse(m[2]);
+ let done=null;
+ t.split("\n").forEach(function(l){if(l.indexOf("data: ")===0){try{const m=JSON.parse(l.slice(6));if(m.msg==="process_completed")done=m;}catch(e){}}});
+ if(!done)throw new Error("رد غير متوقع من السيرفر");
+ if(!done.success){const o=done.output||{};throw new Error(o.error||done.title||"فشل التوليد");}
+ return done.output.data;
 }
 function toWav(buf){
  const len=buf.length,sr=buf.sampleRate,ch=buf.numberOfChannels;const pcm=new Int16Array(len);
