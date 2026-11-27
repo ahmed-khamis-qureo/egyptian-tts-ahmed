@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ahmed Khamis TTS · مصري</title>
 <style>
-:root{--bg:#eef2fb;--bg2:#f8faff;--card:#fff;--line:#e3e8f3;--ac:#2f62e8;--acd:#2650c2;--tx:#10172a;--mut:#6b7590;--soft:#f1f4fb;--shadow:0 6px 24px rgba(30,50,110,.08)}
+:root{--bg:#0e1a19;--bg2:#0e1a19;--card:#152422;--line:#24403c;--ac:#3de0b8;--acd:#3de0b8;--tx:#eaf5f2;--mut:#7fa39c;--soft:#0b1514;--shadow:none}
 body.dark{--bg:#0d1220;--bg2:#101730;--card:#151c33;--line:#242d4a;--ac:#5b8cff;--acd:#7ba0ff;--tx:#eaf0ff;--mut:#8f9bc0;--soft:#1b2440;--shadow:none}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,var(--bg2),var(--bg));min-height:100vh;color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;padding-bottom:64px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:var(--card);border-bottom:1px solid var(--line);gap:10px}
+body{margin:0;background:var(--bg);min-height:100vh;color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;padding-bottom:64px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:transparent;border-bottom:1px solid var(--line);gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;direction:ltr}.brand b{color:var(--ac)}
 .brand small{display:block;font-size:11px;font-weight:400;color:var(--mut);direction:rtl}
-.badge{background:var(--soft);color:var(--ac);font-size:12px;border-radius:12px;padding:3px 9px}
+.badge{background:#123a33;color:var(--ac);font-size:12px;border-radius:12px;padding:3px 9px}
 .hdr-r{display:flex;gap:8px;align-items:center}
 .ic{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;width:40px;height:40px;cursor:pointer;font-size:16px}
 .pill{border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:13px;color:var(--mut);direction:ltr}
@@ -23,13 +23,13 @@ h1{text-align:center;font-size:clamp(24px,4vw,36px);margin:28px 12px 22px}h1 spa
 .stack{display:flex;flex-direction:column;gap:18px}
 .seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:transparent;color:var(--mut);border-radius:11px;padding:10px 8px;font-size:15px;cursor:pointer;font-family:inherit}
-.seg button.on{background:var(--card);color:var(--tx);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.seg button.on{background:var(--ac);color:#06201a;font-weight:700}
 input[type=search],input[type=text]{width:100%;background:var(--soft);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;margin-top:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:330px;overflow:auto;margin-top:10px;padding:2px}
 .v{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;background:var(--card)}
-.v.sel{border-color:var(--ac);box-shadow:0 0 0 2px rgba(47,98,232,.15)}
-.av{width:36px;height:36px;border-radius:10px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
-.av.f{background:#d6409f}
+.v.sel{border-color:var(--ac);background:#123a33}
+.av{width:36px;height:36px;border-radius:10px;background:var(--ac);color:#06201a;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.av.f{background:#f08fc0}
 .v .nm{flex:1;min-width:0}.v b{display:block;font-size:14px}.v small{color:var(--mut);font-size:11px;direction:ltr;display:block;text-align:right}
 .pl{width:28px;height:28px;border:0;background:transparent;color:var(--tx);cursor:pointer;font-size:12px;flex:none}
 .cur{display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--soft);border-radius:14px;padding:10px}
@@ -37,14 +37,14 @@ input[type=search],input[type=text]{width:100%;background:var(--soft);border:1px
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .tb{display:flex;gap:6px;flex-wrap:wrap}
 .lnk{border:0;background:transparent;color:var(--mut);cursor:pointer;font-family:inherit;font-size:14px;padding:6px 8px}
-.lang{display:flex;background:var(--soft);border-radius:12px;padding:3px}.lang button{border:0;background:transparent;color:var(--mut);padding:7px 14px;border-radius:10px;cursor:pointer;font-family:inherit}.lang button.on{background:var(--card);color:var(--tx);font-weight:700}
+.lang{display:flex;background:var(--soft);border-radius:12px;padding:3px}.lang button{border:0;background:transparent;color:var(--mut);padding:7px 14px;border-radius:10px;cursor:pointer;font-family:inherit}.lang button.on{background:var(--ac);color:#06201a;font-weight:700}
 .tash{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:8px;margin:10px 0}
 .tash button{min-width:34px;height:34px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;cursor:pointer;font-size:20px;font-family:inherit}
 .tash .wide{font-size:13px;padding:0 10px}
 textarea{width:100%;min-height:150px;border:0;outline:0;background:transparent;color:var(--tx);font-size:22px;line-height:2;font-family:inherit;resize:vertical;direction:rtl}
 .foot{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;border-top:1px solid var(--line);padding-top:8px;direction:ltr}
 .gen{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:15px 30px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(47,98,232,.3)}
+.btn{background:var(--ac);color:#06201a;border:0;border-radius:14px;padding:15px 30px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:none}
 .btn:disabled{opacity:.55;cursor:wait}
 .panelh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
 .status{font-size:12px;background:var(--soft);color:var(--mut);border-radius:12px;padding:4px 10px;font-weight:400}
@@ -60,7 +60,7 @@ input[type=range]{width:100%;accent-color:var(--ac);margin-top:6px}
 .drop input{max-width:100%;margin:6px 0}
 .sm{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 16px;cursor:pointer;font-family:inherit}
 .note{color:var(--mut);font-size:12px;margin-top:8px}
-.credit{position:fixed;bottom:0;left:0;width:100%;background:var(--card);border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--mut);font-size:13px}
+.credit{position:fixed;bottom:0;left:0;width:100%;background:#0f1b1a;border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--mut);font-size:13px}
 a{color:var(--ac)}
 @media(max-width:860px){
  header{padding:12px 14px}.pill{display:none}
@@ -76,7 +76,7 @@ a{color:var(--ac)}
 </head>
 <body>
 <header>
-<div class="hdr-r"><button class="ic" id="theme" title="الوضع">◐</button><a class="ic" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="credits.html" title="الاعتمادات">ⓘ</a><span class="pill">Egyptian Arabic <i></i></span></div>
+<div class="hdr-r"><a class="ic" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="credits.html" title="الاعتمادات">ⓘ</a><span class="pill">Egyptian Arabic <i></i></span></div>
 <div class="brand"><div>Ahmed <b>Khamis TTS</b><small>تطوير المشروع: أحمد خميس</small></div><span class="badge">مصري</span></div>
 </header>
 <h1>اكتب بالمصري، <span>واسمعه بصوت طبيعي</span></h1>
@@ -150,7 +150,7 @@ const B="https://mohammedaly22-voicetut-tts.hf.space";
 const $=id=>document.getElementById(id);
 let sel="spk_01_male",gf="all",mode="speaker",lang="arz",q="";
 const audio=new Audio();
-$("theme").onclick=()=>{document.body.classList.toggle("dark");$("theme").textContent=document.body.classList.contains("dark")?"○":"◐";};
+
 function curName(){const s=SPEAKERS.find(x=>x.speaker_id===sel);return s?s.arabic_name+" · "+s.speaker_name:"";}
 function renderVoices(){
  const g=$("grid");g.innerHTML="";
