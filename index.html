@@ -103,13 +103,10 @@ a{color:var(--ac)}
 
 <div class="card set">
 <div class="panelh"><span>الإعدادات</span><button class="lnk" id="reset">الافتراضي ↺</button></div>
-<div style="color:var(--mut);font-size:13px">الجودة</div>
-<div class="seg" id="qual" style="margin-top:6px"><button data-s="16" data-g="2.0">سريع</button><button data-s="32" data-g="2.0" class="on">متوازن</button><button data-s="52" data-g="2.8">أعلى جودة</button></div>
-<div class="row"><span>خطوات التوليد</span><b id="ns_v">32</b></div><input type="range" id="ns" min="8" max="64" step="1" value="32">
+<input type="hidden" id="ns" value="8"><b id="ns_v" style="display:none">8</b>
 <div class="row"><span>قوة الالتزام بالنص</span><b id="gd_v">2.0</b></div><input type="range" id="gd" min="0.5" max="4" step="0.1" value="2.0">
 <div class="row"><span>السرعة</span><b id="sp_v">1.00x</b></div><input type="range" id="sp" min="0.5" max="1.5" step="0.05" value="1.0">
 <div class="row"><span>تطبيع النص (أرقام ومواعيد)</span><input type="checkbox" id="nm"></div>
-<div class="row"><span>توكن HuggingFace (اختياري)</span></div><input type="password" id="hft" placeholder="hf_... بيتخزن في متصفحك بس" autocomplete="off" style="width:100%;background:var(--soft);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px;margin-top:6px;direction:ltr"><div class="note">لو الحد المجاني خلص: حط توكن حسابك المجاني هنا (Read) وهيستخدم حصتك. مابيتبعتش لأي مكان غير سيرفر HuggingFace.</div>
 </div>
 </div>
 
@@ -130,7 +127,7 @@ a{color:var(--ac)}
 <div class="panelh"><span>الصوت</span><span class="status" id="st">جاهز</span></div>
 <div class="wavebox" id="out">الصوت هيظهر هنا بعد التوليد</div>
 <div class="metrics">
-<div><small>أول صوت</small><b id="m1">-</b></div>
+<div><small>وقت التوليد</small><b id="m1">-</b></div>
 <div><small>الوقت الكلي</small><b id="m2">-</b></div>
 <div><small>مدة الصوت</small><b id="m3">-</b></div>
 <div><small>RTF</small><b id="m4">-</b></div>
@@ -147,8 +144,23 @@ async function dlAudio(url){
  try{const r=await fetch(url);const b=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tts-ahmed-khamis.wav";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
  catch(e){window.open(url,"_blank");}
 }
-const B="https://mohammedaly22-voicetut-tts.hf.space";
 const $=id=>document.getElementById(id);
+const M="https://ahmed-khamis-qureo--voicetut-test-tts-web.us-east.modal.run";
+function errText(m){m=m||"";if(!m||m==="null")return "حصل خطأ في السيرفر، جرّب تاني.";return m;}
+async function gen(path,body,hdr,st){
+ const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),240000);const t0=performance.now();
+ const iv=setInterval(()=>{const s=(performance.now()-t0)/1000;st(s<8?"بيتولّد...":"السيرفر المجاني كان نايم وبيصحى، أول مرة ممكن ياخد لحد دقيقتين، استنى... ("+Math.round(s)+" ث)");},1000);
+ try{
+  const r=await fetch(M+path,{method:"POST",body:body,headers:hdr||{},signal:ctl.signal});
+  if(!r.ok){let m="";try{m=(await r.json()).error;}catch(e){}throw new Error(m||"خطأ من السيرفر ("+r.status+")");}
+  const gs=+r.headers.get("X-Gen-Seconds"),as=+r.headers.get("X-Audio-Seconds");const blob=await r.blob();
+  return {url:URL.createObjectURL(blob),gs:gs,as:as};
+ }catch(e){if(e.name==="AbortError")throw new Error("السيرفر اتأخر أكتر من اللازم، جرّب تاني.");if(e.message==="Failed to fetch")throw new Error("مفيش اتصال بالسيرفر، جرّب تاني بعد شوية.");throw e;}
+ finally{clearTimeout(to);clearInterval(iv);}
+}
+function showRes(r,t0){
+ $("m1").textContent=r.gs.toFixed(1)+" s";$("m2").textContent=((performance.now()-t0)/1000).toFixed(1)+" s";$("m3").textContent=r.as.toFixed(1)+" s";$("m4").textContent=(r.gs/r.as).toFixed(2);
+}
 let sel="spk_01_male",gf="all",mode="speaker",lang="arz",q="";
 const audio=new Audio();
 
@@ -182,37 +194,7 @@ marks.forEach(m=>{const b=document.createElement("button");b.textContent="ـ"+m;
 const cl=document.createElement("button");cl.className="wide";cl.textContent="امسح التشكيل";cl.onclick=()=>{$("text").value=$("text").value.replace(/[\u064B-\u0652\u0670]/g,"");cnt();};$("tash").appendChild(cl);
 function bind(id,vid,fmt){$(id).oninput=()=>$(vid).textContent=fmt($(id).value);}
 bind("ns","ns_v",v=>v);bind("gd","gd_v",v=>(+v).toFixed(1));bind("sp","sp_v",v=>(+v).toFixed(2)+"x");
-$("qual").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("qual").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("ns").value=b.dataset.s;$("gd").value=b.dataset.g;$("ns").oninput();$("gd").oninput();});
-$("hft").value=localStorage.getItem("hf_token")||"";$("hft").oninput=()=>localStorage.setItem("hf_token",$("hft").value.trim());
-$("reset").onclick=()=>{$("qual").querySelector("[data-s='32']").click();$("sp").value=1;$("sp").oninput();$("nm").checked=false;};
-function errText(m){
- m=m||"";
- if(/quota|runs limit|exceeded|429/i.test(m))return "وصلت للحد المجاني اليومي لخدمة الـ GPU (الزوّار بدون حساب ليهم وقت محدود، وده بيتحسب على شبكتك). جرّب بعد شوية، أو حط توكن HuggingFace بتاعك في الإعدادات علشان تستخدم حصة حسابك.";
- if(!m||m==="null")return "حصل خطأ من سيرفر التوليد من غير تفاصيل، غالباً الحد المجاني خلص. جرّب بعد شوية.";
- return m;
-}
-let FN=null;
-function hdrs(extra){const h=Object.assign({},extra||{});const t=(localStorage.getItem("hf_token")||"").trim();if(t)h["Authorization"]="Bearer "+t;return h;}
-async function getFn(){
- if(FN!==null)return FN;
- const c=await (await fetch(B+"/config")).json();
- const d=c.dependencies.find(function(x){return x.api_name==="synthesize";});
- FN=d?d.id:2;return FN;
-}
-async function call(data){
- const fn=await getFn();
- const sh=Math.random().toString(36).slice(2)+Date.now().toString(36);
- const r=await fetch(B+"/gradio_api/queue/join",{method:"POST",headers:hdrs({"Content-Type":"application/json"}),body:JSON.stringify({data:data,fn_index:fn,session_hash:sh,event_data:null,trigger_id:null})});
- if(r.status===429)throw new Error("quota 429");
- if(!r.ok)throw new Error("خطأ من السيرفر ("+r.status+")");
- const s=await fetch(B+"/gradio_api/queue/data?session_hash="+sh,{headers:hdrs()});
- const t=await s.text();
- let done=null;
- t.split("\n").forEach(function(l){if(l.indexOf("data: ")===0){try{const m=JSON.parse(l.slice(6));if(m.msg==="process_completed")done=m;}catch(e){}}});
- if(!done)throw new Error("رد غير متوقع من السيرفر");
- if(!done.success){const o=done.output||{};throw new Error(o.error||done.title||"فشل التوليد");}
- return done.output.data;
-}
+$("reset").onclick=()=>{$("sp").value=1;$("sp").oninput();$("nm").checked=false;};
 function toWav(buf){
  const len=buf.length,sr=buf.sampleRate,ch=buf.numberOfChannels;const pcm=new Int16Array(len);
  for(let i=0;i<len;i++){let v=0;for(let c=0;c<ch;c++)v+=buf.getChannelData(c)[i];v/=ch;pcm[i]=Math.max(-1,Math.min(1,v))*32767;}
@@ -237,20 +219,18 @@ $("go").onclick=async()=>{
  if(mode==="clone"&&!refBlob){out.innerHTML='<span class="msg">ارفع أو سجّل صوت الأول.</span>';return;}
  $("go").disabled=true;$("st").textContent="بيتولّد...";out.textContent="بيتولّد...";const t0=performance.now();
  try{
-  const common=[+$("ns").value,+$("gd").value,+$("sp").value,$("nm").checked];
-  let data;
-  if(mode==="speaker")data=[txt,lang,"speaker",sel,null,"",...common];
-  else{
-   const wav=await toWavBlob(refBlob);const fd=new FormData();fd.append("files",wav,"reference.wav");
-   const ur=await fetch(B+"/gradio_api/upload",{method:"POST",body:fd});
-   if(!ur.ok)throw new Error("فشل رفع الصوت ("+ur.status+")");
-   const paths=await ur.json();
-   data=[txt,lang,"clone","",{path:paths[0],orig_name:"reference.wav",meta:{_type:"gradio.FileData"}},$("reftext").value.trim(),...common];
+  const common={speed:+$("sp").value,guidance:+$("gd").value,normalize:$("nm").checked,language:lang};
+  let r;
+  if(mode==="speaker"){
+   const sp=(window.SPEAKERS.find(x=>x.speaker_id===sel)||{}).speaker_name||"Hassan";
+   r=await gen("/tts",JSON.stringify(Object.assign({text:txt,speaker:sp},common)),{"Content-Type":"application/json"},m=>{$("st").textContent=m;out.textContent=m;});
+  }else{
+   const wav=await toWavBlob(refBlob);const fd=new FormData();fd.append("ref",wav,"reference.wav");fd.append("text",txt);fd.append("ref_text",$("reftext").value.trim());
+   fd.append("language",lang);fd.append("speed",common.speed);fd.append("guidance",common.guidance);fd.append("normalize",common.normalize);
+   r=await gen("/clone",fd,null,m=>{$("st").textContent=m;out.textContent=m;});
   }
-  const res=await call(data);
-  const f=res[0],mt=res[1]||{};const url=f.url||(B+"/gradio_api/file="+f.path);
-  out.innerHTML='<div style="width:100%"><audio controls autoplay src="'+url+'"></audio><button class="dl" onclick="dlAudio(\''+url+'\')">تنزيل الصوت</button></div>';
-  $("m1").textContent=(mt.ttfa??"-")+" s";$("m2").textContent=((performance.now()-t0)/1000).toFixed(1)+" s";$("m3").textContent=(mt.audio??"-")+" s";$("m4").textContent=mt.rtf??"-";
+  out.innerHTML='<div style="width:100%"><audio controls autoplay src="'+r.url+'"></audio><button class="dl" onclick="dlAudio(\''+r.url+'\')">تنزيل الصوت</button></div>';
+  showRes(r,t0);
   $("st").textContent="تم";
  }catch(e){out.innerHTML='<span class="msg">'+errText(e.message)+'</span>';$("st").textContent="خطأ";}
  $("go").disabled=false;

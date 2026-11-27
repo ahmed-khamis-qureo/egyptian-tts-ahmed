@@ -45,16 +45,15 @@ a{color:var(--ac)}
 <label>النص اللي اتقال في الصوت (اختياري)</label>
 <input type="text" id="reftext" placeholder="لو كتبته النتيجة بتبقى أدق...">
 <div class="note">استخدم صوتك أو صوت حد موافق. ممنوع استنساخ صوت حد من غير إذنه.</div>
-<div class="row"><span>خطوات التوليد</span><b id="ns_v">52</b></div><input type="range" id="ns" min="8" max="64" value="52">
+<input type="hidden" id="ns" value="8"><b id="ns_v" style="display:none">8</b>
 <div class="row"><span>قوة الالتزام بالنص</span><b id="gd_v">2.8</b></div><input type="range" id="gd" min="0.5" max="4" step="0.1" value="2.8">
 <div class="row"><span>السرعة</span><b id="sp_v">1.00x</b></div><input type="range" id="sp" min="0.5" max="1.5" step="0.05" value="1">
-<div class="row"><span>توكن HuggingFace (اختياري)</span></div><input type="password" id="hft" placeholder="hf_... بيتخزن في متصفحك بس" autocomplete="off" style="margin-top:6px;direction:ltr"><div class="note">بيتحفظ مع صفحة الإعدادات. لو الحد المجاني خلص حط توكن حسابك المجاني.</div>
 </div>
 <div class="card">
 <textarea id="text" placeholder="النص اللي عايز الصوت المستنسخ يقوله..."></textarea>
 <button class="btn" id="go">ولّد بالصوت المستنسخ ✦</button>
 <div class="out" id="out"></div>
-<div class="metrics"><div>أول صوت<b id="m1">-</b></div><div>الوقت الكلي<b id="m2">-</b></div><div>مدة الصوت<b id="m3">-</b></div><div>RTF<b id="m4">-</b></div></div>
+<div class="metrics"><div>وقت التوليد<b id="m1">-</b></div><div>الوقت الكلي<b id="m2">-</b></div><div>مدة الصوت<b id="m3">-</b></div><div>RTF<b id="m4">-</b></div></div>
 </div>
 </div>
 <div class="credit">تطوير المشروع: أحمد خميس · مبني على <a href="https://github.com/MohammedAly22/VoiceTuT-TTS" target="_blank" rel="noopener">VoiceTut-TTS</a> (<a href="LICENSE">Apache-2.0</a>) · <a href="credits.html">الاعتمادات والترخيص</a></div>
@@ -63,31 +62,25 @@ async function dlAudio(url){
  try{const r=await fetch(url);const b=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tts-ahmed-khamis.wav";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
  catch(e){window.open(url,"_blank");}
 }
-const B="https://mohammedaly22-voicetut-tts.hf.space";
 const $=id=>document.getElementById(id);
-$("hft").value=localStorage.getItem("hf_token")||"";$("hft").oninput=()=>localStorage.setItem("hf_token",$("hft").value.trim());
+const M="https://ahmed-khamis-qureo--voicetut-test-tts-web.us-east.modal.run";
+function errText(m){m=m||"";if(!m||m==="null")return "حصل خطأ في السيرفر، جرّب تاني.";return m;}
+async function gen(path,body,hdr,st){
+ const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),240000);const t0=performance.now();
+ const iv=setInterval(()=>{const s=(performance.now()-t0)/1000;st(s<8?"بيتولّد...":"السيرفر المجاني كان نايم وبيصحى، أول مرة ممكن ياخد لحد دقيقتين، استنى... ("+Math.round(s)+" ث)");},1000);
+ try{
+  const r=await fetch(M+path,{method:"POST",body:body,headers:hdr||{},signal:ctl.signal});
+  if(!r.ok){let m="";try{m=(await r.json()).error;}catch(e){}throw new Error(m||"خطأ من السيرفر ("+r.status+")");}
+  const gs=+r.headers.get("X-Gen-Seconds"),as=+r.headers.get("X-Audio-Seconds");const blob=await r.blob();
+  return {url:URL.createObjectURL(blob),gs:gs,as:as};
+ }catch(e){if(e.name==="AbortError")throw new Error("السيرفر اتأخر أكتر من اللازم، جرّب تاني.");if(e.message==="Failed to fetch")throw new Error("مفيش اتصال بالسيرفر، جرّب تاني بعد شوية.");throw e;}
+ finally{clearTimeout(to);clearInterval(iv);}
+}
+function showRes(r,t0){
+ $("m1").textContent=r.gs.toFixed(1)+" s";$("m2").textContent=((performance.now()-t0)/1000).toFixed(1)+" s";$("m3").textContent=r.as.toFixed(1)+" s";$("m4").textContent=(r.gs/r.as).toFixed(2);
+}
 function bind(id,vid,fmt){$(id).oninput=()=>$(vid).textContent=fmt($(id).value);}
 bind("ns","ns_v",v=>v);bind("gd","gd_v",v=>(+v).toFixed(1));bind("sp","sp_v",v=>(+v).toFixed(2)+"x");
-function errText(m){
- m=m||"";
- if(/quota|runs limit|exceeded|429/i.test(m))return "وصلت للحد المجاني اليومي لخدمة الـ GPU (الزوّار بدون حساب ليهم وقت محدود، وده بيتحسب على شبكتك). جرّب بعد شوية، أو حط توكن HuggingFace بتاعك في الإعدادات علشان تستخدم حصة حسابك.";
- if(!m||m==="null")return "حصل خطأ من سيرفر التوليد من غير تفاصيل، غالباً الحد المجاني خلص. جرّب بعد شوية.";
- return m;
-}
-async function call(data){
- const fn=await getFn();
- const sh=Math.random().toString(36).slice(2)+Date.now().toString(36);
- const r=await fetch(B+"/gradio_api/queue/join",{method:"POST",headers:hdrs({"Content-Type":"application/json"}),body:JSON.stringify({data:data,fn_index:fn,session_hash:sh,event_data:null,trigger_id:null})});
- if(r.status===429)throw new Error("quota 429");
- if(!r.ok)throw new Error("خطأ من السيرفر ("+r.status+")");
- const s=await fetch(B+"/gradio_api/queue/data?session_hash="+sh,{headers:hdrs()});
- const t=await s.text();
- let done=null;
- t.split("\n").forEach(function(l){if(l.indexOf("data: ")===0){try{const m=JSON.parse(l.slice(6));if(m.msg==="process_completed")done=m;}catch(e){}}});
- if(!done)throw new Error("رد غير متوقع من السيرفر");
- if(!done.success){const o=done.output||{};throw new Error(o.error||done.title||"فشل التوليد");}
- return done.output.data;
-}
 function toWav(buf){
  const len=buf.length,sr=buf.sampleRate,ch=buf.numberOfChannels;const pcm=new Int16Array(len);
  for(let i=0;i<len;i++){let v=0;for(let c=0;c<ch;c++)v+=buf.getChannelData(c)[i];v/=ch;pcm[i]=Math.max(-1,Math.min(1,v))*32767;}
@@ -111,14 +104,11 @@ $("go").onclick=async()=>{
  if(!refBlob){out.innerHTML='<div class="msg">ارفع أو سجّل صوت الأول.</div>';return;}
  $("go").disabled=true;out.textContent="بيتولّد...";const t0=performance.now();
  try{
-  const wav=await toWavBlob(refBlob);const fd=new FormData();fd.append("files",wav,"reference.wav");
-  const ur=await fetch(B+"/gradio_api/upload",{method:"POST",body:fd});
-  if(!ur.ok)throw new Error("فشل رفع الصوت ("+ur.status+")");
-  const paths=await ur.json();
-  const res=await call([txt,"arz","clone","",{path:paths[0],orig_name:"reference.wav",meta:{_type:"gradio.FileData"}},$("reftext").value.trim(),+$("ns").value,+$("gd").value,+$("sp").value,false]);
-  const f=res[0],mt=res[1]||{};const url=f.url||(B+"/gradio_api/file="+f.path);
-  out.innerHTML='<audio controls autoplay src="'+url+'"></audio><button class="dl" onclick="dlAudio(\''+url+'\')">تنزيل الصوت</button>';
-  $("m1").textContent=(mt.ttfa??"-")+" s";$("m2").textContent=((performance.now()-t0)/1000).toFixed(1)+" s";$("m3").textContent=(mt.audio??"-")+" s";$("m4").textContent=mt.rtf??"-";
+  const wav=await toWavBlob(refBlob);const fd=new FormData();fd.append("ref",wav,"reference.wav");fd.append("text",txt);fd.append("ref_text",$("reftext").value.trim());
+  fd.append("language","arz");fd.append("speed",+$("sp").value);fd.append("guidance",+$("gd").value);fd.append("normalize","false");
+  const r=await gen("/clone",fd,null,m=>{out.textContent=m;});
+  out.innerHTML='<audio controls autoplay src="'+r.url+'"></audio><button class="dl" onclick="dlAudio(\''+r.url+'\')">تنزيل الصوت</button>';
+  showRes(r,t0);
  }catch(e){out.innerHTML='<div class="msg">'+errText(e.message)+'</div>';}
  $("go").disabled=false;
 };
