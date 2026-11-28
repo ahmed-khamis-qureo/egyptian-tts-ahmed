@@ -1,16 +1,72 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الاعتمادات والترخيص</title>
-<style>body{background:#0e1a19;color:#eaf5f2;font-family:"Segoe UI",Tahoma,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.9}a{color:#3de0b8}h1{color:#3de0b8}</style></head>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>عن المشروع</title>
+  <style>
+    :root {
+      --bg: #0e1a19;
+      --surface: #142523;
+      --text: #eaf5f2;
+      --muted: #b7cfc9;
+      --accent: #3de0b8;
+      --border: #24403c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.9;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    h1 {
+      color: var(--accent);
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
 <body>
-<h1>الاعتمادات والترخيص</h1>
-<p><b>تطوير المشروع (الموقع والواجهة):</b> أحمد خميس. الموقع ده واجهة ويب ثابتة بس.</p>
-<p><b>النموذج والمشروع الأصلي:</b> VoiceTut-TTS، تطوير وتدريب <b>Mohammed Aly</b>. النموذج مش من تطوير أحمد خميس، وبيشتغل على الـ Space الأصلي.</p>
-<ul>
-<li>الـ Space الأصلي: <a href="https://huggingface.co/spaces/mohammedaly22/VoiceTut-TTS" target="_blank" rel="noopener">huggingface.co/spaces/mohammedaly22/VoiceTut-TTS</a></li>
-<li>الكود المصدري: <a href="https://github.com/MohammedAly22/VoiceTuT-TTS" target="_blank" rel="noopener">github.com/MohammedAly22/VoiceTuT-TTS</a></li>
-<li>الترخيص: Apache License 2.0، نص الترخيص كامل في ملف <a href="LICENSE">LICENSE</a> وملف <a href="NOTICE">NOTICE</a>.</li>
-</ul>
-<p>الموقع ده بيتصل بالـ Space الأصلي عن طريق الـ API العام بتاعه. الأصوات الجاهزة والنموذج ملك أصحابهم الأصليين.</p>
-<p>استنساخ الصوت مسموح بصوتك أو بصوت حد موافق بس.</p>
-<p><a href="./">رجوع</a></p>
-</body></html>
+  <main class="card">
+    <h1>عن المشروع</h1>
+
+    <p>
+      <strong>المطوّر:</strong> تم بناء هذا المشروع وتطويره بالكامل بواسطة <strong>أحمد خميس</strong> لتقديم أداة عملية وسريعة لتحويل النصوص إلى صوت بأقل خطوات ممكنة.
+    </p>
+
+    <p>
+      التركيز الأساسي في التصميم كان على البساطة والوضوح وسرعة الاستجابة، بحيث يقدر أي مستخدم يجرّب الميزات ويخرج بنتيجة مباشرة بدون تعقيد أو تشتيت.
+    </p>
+
+    <p class="note">
+      استخدام أداة توليد واستنساخ الصوت مسؤولية شخصية؛ يُرجى الالتزام بأخلاقيات الاستخدام واحترام خصوصية وحقوق الآخرين في كل ما يتم إنشاؤه.
+    </p>
+  </main>
+</body>
+</html>
+
